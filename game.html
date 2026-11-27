@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Game Online - 11 Languages - FREE - EMPTY</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>*{font-family:'Poppins','Noto Nastaliq Urdu',sans-serif!important} input,select{font-size:16px!important}.locked{opacity:0.5; pointer-events:none; filter:grayscale(1)}</style>
+</head>
+<body class="bg-[#FFF8E7] min-h-screen">
+<a id="sponsorBar" href="https://wa.me/923001234567" target="_blank" style="display:block; background:#000; color:#fff; text-align:center; padding:9px 8px; font-size:13px; font-weight:bold; text-decoration:none; position:sticky; top:0; z-index:99;">🔥 SPONSOR: Ahmed Mobile Shop - Saste Mobile Ke Liye Yahan Click Karo</a>
+<div id="page1">
+<div class="bg-white p-4 shadow">
+<div class="flex justify-between items-center max-w-3xl mx-auto">
+<select id="langSelect" onchange="changeLanguage()" class="border-2 border-emerald-500 rounded-full px-3 py-1 text-sm font-bold bg-white">
+<option value="en">🇺🇸 English</option>
+<option value="ur">🇵🇰 Urdu</option>
+<option value="ps">🇦🇫 Pashto</option>
+<option value="ar">🇸🇦 Arabic</option>
+<option value="hi">🇮🇳 Hindi</option>
+<option value="tr">🇹🇷 Turkish</option>
+<option value="fa">🇮🇷 Persian</option>
+<option value="zh">🇨🇳 Chinese</option>
+<option value="de">🇩🇪 German</option>
+<option value="fr">🇫🇷 French</option>
+<option value="bal">🇵🇰 Balochi</option>
+</select>
+<span id="langBadge" class="text-xs font-bold bg-black text-white px-2 py-1 rounded-full">11 Languages</span>
+</div>
+<div class="text-center" onclick="secretTap()"><h1 class="text-3xl font-bold text-emerald-700 leading-[50px]" id="mainTitle">Select Class</h1><p id="totalScoreTop" class="text-sm font-bold text-amber-600">Total Score: 0</p></div>
+</div>
+<div class="p-5">
+<button id="leaderBtn" onclick="openLeaderboard()" class="w-full mb-4 h-14 rounded-[16px] bg-black text-white font-bold text-lg">🏆 Leaderboard - Top Score</button>
+<div id="classGrid" class="grid grid-cols-1 gap-4"></div>
+</div></div>
+<div id="leaderPage" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage1()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="leaderTitle" class="text-xl font-bold">🏆 Leaderboard</h1></div><div class="p-4 max-w-md mx-auto"><div id="leaderList" class="grid gap-2"></div></div></div>
+<div id="page2" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage1()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="classTitle" class="text-2xl font-bold"></h1></div><div id="subGrid" class="p-5 grid grid-cols-2 gap-4"></div></div>
+<div id="levelPage" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage2()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="levelTitle" class="text-xl font-bold"></h1></div><div id="levelGrid" class="p-5 grid grid-cols-3 gap-4"></div></div>
+<div id="page3" class="hidden"><div class="bg-white p-4 shadow flex justify-between items-center"><div class="flex gap-2 items-center"><button onclick="backToLevels()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="subTitle" class="text-lg font-bold"></h1></div><span id="levelBadge" class="bg-amber-400 px-3 py-1 rounded-full text-sm font-bold"></span></div><div class="m-4 bg-white p-6 rounded-[24px] shadow"><div class="flex justify-between text-sm mb-2"><span id="prog" class="bg-emerald-100 px-3 py-1 rounded-full"></span><span id="score" class="bg-amber-100 px-3 py-1 rounded-full"></span></div><div class="flex justify-between text-xs mb-4"><span id="totalLive" class="bg-blue-100 px-3 py-1 rounded-full font-bold">Total: 0</span><span class="bg-red-100 px-3 py-1 rounded-full font-bold">❤️ 1 Galat = Haar</span></div><h2 id="qText" class="text-2xl font-bold mb-6 leading-[40px]"></h2><div id="qOpts" class="grid gap-3"></div></div></div>
+<div id="adModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-5 z-[60]"><div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center"><div class="text-6xl mb-3">🎉</div><h2 id="levelDoneTitle" class="text-2xl font-bold">Level Completed!</h2><div id="finalScoreText" class="text-lg font-bold my-3"></div><div id="totalScoreText" class="text-sm font-bold text-blue-600 mb-3"></div>
+<div id="levelAdBox" style="background:#f1f1f1; padding:14px; margin:10px 0; border-radius:12px; text-align:center; font-size:12px; color:#777; border:1px dashed #ccc;">📢 AD - Yahan Google Ka Ad Aayega<br><span style="font-size:10px;">AdMob Code Baad Me Yahan Lagega</span></div>
+<input id="playerName" type="text" placeholder="Enter your name" class="w-full border-2 border-amber-400 p-3 rounded-xl mb-3 text-center"><p class="text-sm font-bold mb-3">Save karna hai ya nahi?</p><div class="grid gap-2"><button id="saveNextBtn" onclick="saveAndNext()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">✅ Save</button><button onclick="continueWithoutSave()" class="w-full bg-gray-200 text-black py-3 rounded-xl font-bold">⏭️ Continue</button></div></div></div>
+<div id="loseModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-5 z-[70]"><div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center"><div class="text-6xl mb-3">😢</div><h2 class="text-2xl font-bold text-red-600">Haar Gaye!</h2><p class="text-sm mt-2">1 Galat Jawab = Haar</p><div id="loseScoreText" class="text-lg font-bold my-3"></div><div id="loseTotalText" class="text-sm font-bold text-blue-600 mb-3"></div><p class="text-xs font-bold text-emerald-600 bg-emerald-50 p-2 rounded-xl">✅ Tumhara Score Khud Ba Khud Save Ho Gaya Hai!</p><input id="loseName" type="text" placeholder="Apna Naam Likhen" class="w-full border-2 border-amber-400 p-3 rounded-xl my-3 text-center"><button onclick="closeLose()" class="w-full bg-black text-white py-3 rounded-xl font-bold">OK - Wapas Jao ▶️</button></div></div>
+<div id="loginBox" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-5 z-50"><div class="bg-white w-full max-w-sm p-6 rounded-2xl"><h2 class="font-bold text-center mb-4">Admin Login</h2><input id="passInput" type="password" class="w-full border-2 border-amber-400 p-4 rounded-xl mb-3 text-center"><button onclick="checkPass()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">Login</button><button onclick="document.getElementById('loginBox').classList.add('hidden')" class="w-full mt-2 text-sm text-gray-400">Close</button></div></div>
+<div id="admin" class="hidden fixed inset-0 bg-[#FFF8E7] overflow-y-auto p-4 z-40">
+<div class="flex justify-between items-center mb-3"><h2 class="font-bold text-xl">Admin Panel</h2><button onclick="document.getElementById('admin').classList.add('hidden')" class="bg-white px-4 py-2 rounded-full shadow">✕</button></div>
+<div class="bg-emerald-50 rounded-2xl shadow p-4 mb-4 border-2 border-emerald-300"><h3 class="font-bold">🌍 11 Languages - Auto Translate System</h3><p class="text-sm">You write 1 question in Urdu / English only. It will automatically translate and save in all 11 languages.</p><p id="autoMsg" class="text-xs font-bold text-emerald-600 mt-2"></p><p id="githubStatus" class="text-xs font-bold text-blue-600 mt-1">GitHub: EMPTY GAME - 0 Sawal</p></div>
+<div class="bg-white rounded-2xl shadow p-4 mb-4 border-2 border-red-200"><h3 class="font-bold mb-3">🔑 Change Password</h3><input id="oldPassInput" type="password" placeholder="Old Password" class="w-full border-2 p-3 rounded-xl mb-2 text-center"><input id="newPassInput" type="password" placeholder="New Password" class="w-full border-2 p-3 rounded-xl mb-2 text-center"><input id="confirmPassInput" type="password" placeholder="Confirm New Password" class="w-full border-2 p-3 rounded-xl mb-2 text-center"><button onclick="changePassword()" class="w-full bg-black text-white py-3 rounded-xl font-bold">Update</button></div>
+<div class="bg-white rounded-2xl shadow p-4 mb-4 border-2 border-amber-200"><h3 class="font-bold mb-2">➕ Create New Level</h3><div class="flex gap-2"><input id="newLevelNum" type="number" placeholder="11,12,100" class="flex-1 border-2 p-3 rounded-xl"><button onclick="createLevel()" class="bg-amber-500 text-white px-6 rounded-xl font-bold">Create</button></div></div>
+<select id="ac" onchange="renderList()" class="w-full border-2 p-4 rounded-xl mb-2 bg-white"><option value="1">Class One</option><option value="2">Class Two</option><option value="3">Class Three</option><option value="4">Class Four</option><option value="5">Class Five</option></select>
+<select id="as" onchange="renderList()" class="w-full border-2 p-4 rounded-xl mb-2 bg-white"><option>Islamiat</option><option>Urdu</option><option>English</option><option>Math</option><option>General Knowledge</option><option>General Science</option></select>
+<select id="al" class="w-full border-2 p-4 rounded-xl mb-3 bg-white"></select>
+<label class="text-xs font-bold">Write question in Urdu / English - It will auto translate to 11 languages:</label>
+<input id="aq" type="text" placeholder="Write Question - Only 1 time" class="w-full border-2 border-amber-400 p-4 rounded-xl mb-2 bg-white">
+<input id="ao1" type="text" placeholder="Option 1" class="w-full border-2 p-4 rounded-xl mb-2 bg-white">
+<input id="ao2" type="text" placeholder="Option 2" class="w-full border-2 p-4 rounded-xl mb-2 bg-white">
+<input id="ao3" type="text" placeholder="Option 3" class="w-full border-2 p-4 rounded-xl mb-2 bg-white">
+<input id="ao4" type="text" placeholder="Option 4" class="w-full border-2 p-4 rounded-xl mb-2 bg-white">
+<select id="aan" class="w-full border-2 p-4 rounded-xl mb-3 bg-white"><option value="0">Correct is 1</option><option value="1">Correct is 2</option><option value="2">Correct is 3</option><option value="3">Correct is 4</option></select>
+<button id="addBtn" onclick="addQ()" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold">Save - Auto Translate to 11 Languages</button>
+<div class="mt-6 bg-white rounded-2xl shadow p-4"><div id="savedList" class="grid gap-2"></div></div><div class="h-32"></div></div>
+<script>
+const GITHUB_USER = "jan767313-boop";
+const GITHUB_REPO = "quiz-game";
+const GITHUB_FILE = "questions.json";
+async function loadFromGitHub(){
+  try{
+    let url = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/${GITHUB_FILE}?t=` + Date.now();
+    let res = await fetch(url);
+    if(!res.ok) return;
+    let data = await res.json();
+    if(data && data.DB){
+      let total = 0;
+      try{ for(let c in data.DB){ for(let s in data.DB[c]){ for(let lv in data.DB[c][s]){ total += (data.DB[c][s][lv]||[]).length; } } } }catch(e){}
+      if(total===0){
+        DB = data.DB;
+        localStorage.setItem('FINAL_DB_LEVELS', JSON.stringify(DB));
+        renderHome();
+      }
+    }
+  }catch(e){}
+}
+async function saveToGitHub(){
+  let token = localStorage.getItem('MY_GITHUB_TOKEN');
+  if(!token){
+    token = prompt("Apna GitHub Token Ek Baar Yahan Likhen (Sirf Aap Ke Mobile Me Rahega):");
+    if(!token) return;
+    localStorage.setItem('MY_GITHUB_TOKEN', token);
+  }
+  try{
+    let sha = "";
+    let get = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`, { headers:{ Authorization: "Bearer "+token }});
+    if(get.ok){ let gj = await get.json(); sha = gj.sha; }
+    let content = btoa(unescape(encodeURIComponent(JSON.stringify({DB:DB}))));
+    let put = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`, { method:"PUT", headers:{ Authorization: "Bearer "+token, "Content-Type":"application/json" }, body: JSON.stringify({ message:"Empty Game - New Start", content: content, sha: sha })});
+    if(!put.ok) throw new Error("put fail");
+    document.getElementById('githubStatus').innerText = "GitHub: ✅ Save Ho Gaya";
+  }catch(e){
+    localStorage.removeItem('MY_GITHUB_TOKEN');
+    document.getElementById('githubStatus').innerText = "GitHub: ❌ Token Galat Hai";
+  }
+}
+function saveScoreToLeaderboard(name, score, cls){
+  try{
+    let list = JSON.parse(localStorage.getItem('LOCAL_LEADERBOARD')||'[]');
+    list.push({name: name||"Student", score: Number(score), class: cls||"", time: Date.now()});
+    list = list.sort((a,b)=>b.score-a.score).slice(0,50);
+    localStorage.setItem('LOCAL_LEADERBOARD', JSON.stringify(list));
+  }catch(e){}
+}
+function openLeaderboard(){
+  document.getElementById('page1').classList.add('hidden'); document.getElementById('page2').classList.add('hidden'); document.getElementById('levelPage').classList.add('hidden'); document.getElementById('page3').classList.add('hidden'); document.getElementById('leaderPage').classList.remove('hidden');
+  try{
+    let list = JSON.parse(localStorage.getItem('LOCAL_LEADERBOARD')||'[]');
+    let html="";
+    if(list.length==0) html="<p class='text-center p-4'>Abhi Koi Record Nahi - Khelo Aur Score Banao</p>";
+    list.forEach((d,idx)=>{
+      let rank=idx+1; let medal=rank==1?"🥇":rank==2?"🥈":rank==3?"🥉":`#${rank}`;
+      html+=`<div class="bg-white p-4 rounded-xl shadow flex justify-between items-center ${rank<=3?'border-2 border-amber-300':''}"><div class="flex gap-3 items-center"><span class="text-xl font-bold w-10">${medal}</span><div><div class="font-bold">${d.name}</div><div class="text-xs text-gray-400">${d.class}</div></div></div><div class="text-xl font-bold text-emerald-600">${d.score}</div></div>`;
+    });
+    document.getElementById('leaderList').innerHTML = html;
+  }catch(e){ document.getElementById('leaderList').innerHTML = "No Record"; }
+}
+window.saveScoreToLeaderboard = saveScoreToLeaderboard;
+window.openLeaderboard = openLeaderboard;
+localStorage.removeItem('FINAL_DB_LEVELS');
+localStorage.removeItem('COMPLETED_LEVELS');
+localStorage.removeItem('TOTAL_SCORE_ALL');
+localStorage.removeItem('PENDING_SCORE');
+localStorage.removeItem('LOCAL_LEADERBOARD');
+const MY_QUESTIONS = [];
+const LANGS = ["en","ur","ps","ar","hi","tr","fa","zh","de","fr","bal"];
+const LANG_NAMES = {en:"English",ur:"Urdu",ps:"Pashto",ar:"Arabic",hi:"Hindi",tr:"Turkish",fa:"Persian",zh:"Chinese",de:"German",fr:"French",bal:"Balochi"};
+const API_LANG = {en:"en",ur:"ur",ps:"ps",ar:"ar",hi:"hi",tr:"tr",fa:"fa",zh:"zh-CN",de:"de",fr:"fr",bal:"ur"};
+const T = {
+  en:{title:"Select Class",leader:"🏆 Leaderboard - Top Score",leaderTitle:"🏆 Leaderboard",badge:"11 Languages",c1:"Class One",c2:"Class Two",c3:"Class Three",c4:"Class Four",c5:"Class Five",s_Islamiat:"Islamiat",s_Urdu:"Urdu",s_English:"English",s_Math:"Math",s_GK:"General Knowledge",s_GS:"General Science",qWord:"Question",levelDone:"Level Completed!",yourScore:"Your Score",saveNext:"Save",enterName:"Enter your name",level:"Level",questions:"Questions",completeFirst:"First complete Level ",noQ:"No Questions - Admin will add"},
+  ur:{title:"کلاس منتخب کریں",leader:"🏆 لیڈر بورڈ - ٹاپ سکور",leaderTitle:"🏆 لیڈر بورڈ",badge:"11 زبانیں",c1:"کلاس ون",c2:"کلاس ٹو",c3:"کلاس تھری",c4:"کلاس فور",c5:"کلاس فائیو",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انگلش",s_Math:"میتھ",s_GK:"جنرل نالج",s_GS:"جنرل سائنس",qWord:"سوال",levelDone:"لیول مکمل!",yourScore:"آپ کا سکور",saveNext:"Save",enterName:"اپنا نام لکھیں",level:"لیول",questions:"سوال",completeFirst:"پہلے لیول مکمل کریں ",noQ:"سوال نہیں - ایڈمن ایڈ کرے گا"},
+  ps:{title:"کلاس وټاکئ",leader:"🏆 لیډر بورډ - ټاپ سکور",leaderTitle:"🏆 لیډر بورډ",badge:"11 ژبې",c1:"کلاس یو",c2:"کلاس دوه",c3:"کلاس درې",c4:"کلاس څلور",c5:"کلاس پنځه",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انګلیسي",s_Math:"ریاضي",s_GK:"عمومي معلومات",s_GS:"عمومي ساینس",qWord:"پوښتنه",levelDone:"لیول بشپړ شو!",yourScore:"ستاسو سکور",saveNext:"Save",enterName:"خپل نوم ولیکئ",level:"لیول",questions:"پوښتنې",completeFirst:"لومړی لیول بشپړ کړئ ",noQ:"پوښتنه نشته"},
+  ar:{title:"اختر الفصل",leader:"🏆 لوحة المتصدرين - أعلى نتيجة",leaderTitle:"🏆 لوحة المتصدرين",badge:"11 لغة",c1:"الصف الأول",c2:"الصف الثاني",c3:"الصف الثالث",c4:"الصف الرابع",c5:"الصف الخامس",s_Islamiat:"الإسلاميات",s_Urdu:"الأردية",s_English:"الإنجليزية",s_Math:"الرياضيات",s_GK:"معلومات عامة",s_GS:"علوم عامة",qWord:"سؤال",levelDone:"اكتمل المستوى!",yourScore:"نتيجتك",saveNext:"Save",enterName:"اكتب اسمك",level:"مستوى",questions:"أسئلة",completeFirst:"أكمل المستوى أولا ",noQ:"لا توجد أسئلة"},
+  hi:{title:"कक्षा चुनें",leader:"🏆 लीडरबोर्ड - टॉप स्कोर",leaderTitle:"🏆 लीडरबोर्ड",badge:"11 भाषाएँ",c1:"कक्षा एक",c2:"कक्षा दो",c3:"कक्षा तीन",c4:"कक्षा चार",c5:"कक्षा पाँच",s_Islamiat:"इस्लामियात",s_Urdu:"उर्दू",s_English:"अंग्रेज़ी",s_Math:"गणित",s_GK:"सामान्य ज्ञान",s_GS:"सामान्य विज्ञान",qWord:"प्रश्न",levelDone:"लेवल पूरा हुआ!",yourScore:"आपका स्कोर",saveNext:"Save",enterName:"अपना नाम लिखें",level:"लेवल",questions:"प्रश्न",completeFirst:"पहले लेवल पूरा करें ",noQ:"कोई प्रश्न नहीं"},
+  tr:{title:"Sınıf Seç",leader:"🏆 Liderlik Tablosu - En Yüksek Puan",leaderTitle:"🏆 Liderlik Tablosu",badge:"11 Dil",c1:"1. Sınıf",c2:"2. Sınıf",c3:"3. Sınıf",c4:"4. Sınıf",c5:"5. Sınıf",s_Islamiat:"İslamiyet",s_Urdu:"Urduca",s_English:"İngilizce",s_Math:"Matematik",s_GK:"Genel Kültür",s_GS:"Genel Bilim",qWord:"Soru",levelDone:"Seviye Tamamlandı!",yourScore:"Puanın",saveNext:"Save",enterName:"Adını yaz",level:"Seviye",questions:"Soru",completeFirst:"Önce Seviyeyi tamamla ",noQ:"Soru yok"},
+  fa:{title:"کلاس را انتخاب کنید",leader:"🏆 جدول امتیاز - بهترین امتیاز",leaderTitle:"🏆 جدول امتیاز",badge:"11 زبان",c1:"کلاس یک",c2:"کلاس دو",c3:"کلاس سه",c4:"کلاس چهار",c5:"کلاس پنج",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انگلیسی",s_Math:"ریاضی",s_GK:"معلومات عمومی",s_GS:"علوم عمومی",qWord:"سوال",levelDone:"مرحله تمام شد!",yourScore:"امتیاز شما",saveNext:"Save",enterName:"نام خود را بنویسید",level:"مرحله",questions:"سوال",completeFirst:"اول مرحله را کامل کنید ",noQ:"سوالی نیست"},
+  zh:{title:"选择班级",leader:"🏆 排行榜 - 最高分",leaderTitle:"🏆 排行榜",badge:"11 种语言",c1:"一年级",c2:"二年级",c3:"三年级",c4:"四年级",c5:"五年级",s_Islamiat:"伊斯兰教",s_Urdu:"乌尔都语",s_English:"英语",s_Math:"数学",s_GK:"常识",s_GS:"综合科学",qWord:"问题",levelDone:"关卡完成！",yourScore:"你的分数",saveNext:"Save",enterName:"输入你的名字",level:"关卡",questions:"问题",completeFirst:"先完成关卡 ",noQ:"没有问题"},
+  de:{title:"Klasse wählen",leader:"🏆 Bestenliste - Top Punktzahl",leaderTitle:"🏆 Bestenliste",badge:"11 Sprachen",c1:"Klasse Eins",c2:"Klasse Zwei",c3:"Klasse Drei",c4:"Klasse Vier",c5:"Klasse Fünf",s_Islamiat:"Islamkunde",s_Urdu:"Urdu",s_English:"Englisch",s_Math:"Mathe",s_GK:"Allgemeinwissen",s_GS:"Allgemeine Wissenschaft",qWord:"Frage",levelDone:"Level geschafft!",yourScore:"Dein Punktestand",saveNext:"Save",enterName:"Deinen Namen eingeben",level:"Level",questions:"Fragen",completeFirst:"Zuerst Level abschließen ",noQ:"Keine Fragen"},
+  fr:{title:"Choisir la classe",leader:"🏆 Classement - Meilleur score",leaderTitle:"🏆 Classement",badge:"11 Langues",c1:"Classe Un",c2:"Classe Deux",c3:"Classe Trois",c4:"Classe Quatre",c5:"Classe Cinq",s_Islamiat:"Islamiyat",s_Urdu:"Ourdou",s_English:"Anglais",s_Math:"Maths",s_GK:"Culture Générale",s_GS:"Science Générale",qWord:"Question",levelDone:"Niveau terminé !",yourScore:"Ton score",saveNext:"Save",enterName:"Écris ton nom",level:"Niveau",questions:"Questions",completeFirst:"Termine d'abord le niveau ",noQ:"Pas de questions"},
+  bal:{title:"کلاس گچین کن",leader:"🏆 لیڈر بورڈ - ٹاپ سکور",leaderTitle:"🏆 لیڈر بورڈ",badge:"11 زبان",c1:"کلاس یک",c2:"کلاس دو",c3:"کلاس سے",c4:"کلاس چار",c5:"کلاس پنج",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انگلش",s_Math:"حساب",s_GK:"جنرل نالج",s_GS:"جنرل سائنس",qWord:"سوال",levelDone:"لیول مکمل!",yourScore:"شمے سکور",saveNext:"Save",enterName:"وتی نام بنویس",level:"لیول",questions:"سوال",completeFirst:"اول لیول مکمل کن ",noQ:"سوال نیست"}
+};
+function t(key){ return (T[currentLang] && T[currentLang][key]) || T['en'][key] || key; }
+function subjectName(s){ if(s=="Islamiat") return t('s_Islamiat'); if(s=="Urdu") return t('s_Urdu'); if(s=="English") return t('s_English'); if(s=="Math") return t('s_Math'); if(s=="General Knowledge") return t('s_GK'); if(s=="General Science") return t('s_GS'); return s; }
+function classNameTranslated(c){ return t('c'+c); }
+let currentLang = localStorage.getItem('GAME_LANG')||'en';
+let TOTAL_SCORE = parseInt(localStorage.getItem('TOTAL_SCORE_ALL')||'0')||0;
+let PENDING_SCORE = parseInt(localStorage.getItem('PENDING_SCORE')||'0')||0;
+function savePending(){ localStorage.setItem('PENDING_SCORE', String(PENDING_SCORE)); }
+function updateTotalDisplay(){ document.getElementById('totalScoreTop').innerText = "Total Score: "+TOTAL_SCORE; let el=document.getElementById('totalLive'); if(el) el.innerText="Total: "+TOTAL_SCORE; }
+function saveTotal(){ localStorage.setItem('TOTAL_SCORE_ALL', String(TOTAL_SCORE)); updateTotalDisplay(); }
+function renderHome(){
+  document.getElementById('mainTitle').innerText=t('title');
+  document.getElementById('leaderBtn').innerText=t('leader');
+  document.getElementById('langBadge').innerText=t('badge');
+  document.getElementById('leaderTitle').innerText=t('leaderTitle');
+  document.getElementById('levelDoneTitle').innerText=t('levelDone');
+  document.getElementById('saveNextBtn').innerText="✅ Save";
+  document.getElementById('playerName').placeholder=t('enterName');
+  updateTotalDisplay();
+  const grads=["from-[#FF6B6B] to-[#FF8E53]","from-[#4FACFE] to-[#00F2FE]","from-[#43E97B] to-[#38F9D7]","from-[#FA8BFF] to-[#2BD2FF]","from-[#F6D365] to-[#FDA085]"];
+  let h=''; for(let i=1;i<=5;i++){ h+=`<button onclick="openClass('${i}')" class="h-24 rounded-[20px] bg-gradient-to-r ${grads[i-1]} text-white text-2xl font-bold flex justify-between px-8 items-center"><span>${t('c'+i)}</span><span>${i}️⃣</span></button>`; }
+  document.getElementById('classGrid').innerHTML=h;
+}
+function changeLanguage(){ currentLang=document.getElementById('langSelect').value; localStorage.setItem('GAME_LANG',currentLang); document.documentElement.lang=currentLang; document.documentElement.dir=(currentLang=='ur'||currentLang=='ar'||currentLang=='fa'||currentLang=='ps'||currentLang=='bal')?'rtl':'ltr'; renderHome(); if(!document.getElementById('page2').classList.contains('hidden') && curClass){ openClass(curClass); } }
+async function translateText(text, target){
+  if(!text) return text;
+  if(target=='bal') return text;
+  try{
+    let url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+API_LANG[target]+'&dt=t&q='+encodeURIComponent(text);
+    let res = await fetch(url);
+    let j = await res.json();
+    if(j && j[0] && j[0][0] && j[0][0][0]){ let out = j[0].map(x=>x[0]).join(''); if(out.includes('INVALID') || out.includes('AUTO')) return text; return out; }
+    return text;
+  }catch(e){ return text; }
+}
+function getTranslated(q, lang){ if(!q) return ""; if(q.translations && q.translations[lang] && !q.translations[lang].includes('INVALID SOURCE')) return q.translations[lang]; return q.q || ""; }
+function getTranslatedOpt(q, optIndex, lang){ if(q.optTranslations && q.optTranslations[lang] && q.optTranslations[lang][optIndex] && !q.optTranslations[lang][optIndex].includes('INVALID SOURCE')) return q.optTranslations[lang][optIndex]; return q.o[optIndex] || ""; }
+let adminPass=localStorage.getItem('ADMIN_PASS')||'2JAN6'; let tapCount=0,lastTap=0;
+function secretTap(){let now=Date.now(); if(now-lastTap>2000) tapCount=0; lastTap=now; tapCount++; if(tapCount>=3){tapCount=0; document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('passInput').value='';}}
+let curClass='1',curSub='',curLevel=1,list=[],idx=0,coins=0;
+function emptyDB(){ let d={}; ["1","2","3","4","5"].forEach(c=>{ d[c]={}; ["Islamiat","Urdu","English","Math","General Knowledge","General Science"].forEach(s=>{ d[c][s]={"1":[]}; }); }); return d; }
+let DB=emptyDB();
+let COMPLETED = {};
+function save(){localStorage.setItem('FINAL_DB_LEVELS',JSON.stringify(DB)); saveToGitHub();}
+function saveProgress(){localStorage.setItem('COMPLETED_LEVELS',JSON.stringify(COMPLETED));}
+function getProgressKey(c,s,l){return c+'_'+s+'_'+l+'_'+currentLang;}
+function isLevelCompleted(c,s,l){return!!COMPLETED[getProgressKey(c,s,l)] || !!COMPLETED[c+'_'+s+'_'+l];}
+function isLevelUnlocked(c,s,allLevels,idx){ if(idx===0) return true; return isLevelCompleted(c,s,allLevels[idx-1]); }
+const colors={"Islamiat":"from-emerald-400 to-teal-500","Urdu":"from-orange-400 to-pink-500","English":"from-blue-400 to-indigo-500","Math":"from-red-400 to-rose-500","General Knowledge":"from-yellow-400 to-amber-500","General Science":"from-purple-400 to-violet-500"};
+const icons={"Islamiat":"🕌","Urdu":"📖","English":"🔤","Math":"🔢","General Knowledge":"🌍","General Science":"🔬"};
+function refreshLevelDropdown(){let sel=document.getElementById('al'); sel.innerHTML=''; for(let i=1;i<=200;i++){let op=document.createElement('option'); op.value=i; op.textContent='Level '+i; sel.appendChild(op);} }
+function checkPass(){if(document.getElementById('passInput').value===adminPass){document.getElementById('loginBox').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');document.getElementById('passInput').value='';refreshLevelDropdown();renderList();}else alert('Wrong Password');}
+function changePassword(){let oldP=document.getElementById('oldPassInput').value.trim();let newP=document.getElementById('newPassInput').value.trim();let confirmP=document.getElementById('confirmPassInput').value.trim();if(oldP!==adminPass){alert('Old password wrong'); return;}if(newP.length<3){alert('New password minimum 3 chars'); return;}if(newP!==confirmP){alert('New password not matching'); return;}localStorage.setItem('ADMIN_PASS',newP);adminPass=newP;document.getElementById('oldPassInput').value='';document.getElementById('newPassInput').value='';document.getElementById('confirmPassInput').value='';alert('✅ Password Changed');}
+function createLevel(){let n=document.getElementById('newLevelNum').value.trim(); if(!n) return; let c=document.getElementById('ac').value,s=document.getElementById('as').value; if(!DB[c][s][n]) DB[c][s][n]=[]; save(); refreshLevelDropdown(); document.getElementById('al').value=n; document.getElementById('newLevelNum').value=''; renderList();}
+function renderList(){let c=document.getElementById('ac').value,s=document.getElementById('as').value,l=document.getElementById('al').value; if(!DB[c][s][l]) DB[c][s][l]=[]; let arr=DB[c][s][l]; let html=""; if(arr.length==0) html="<p class='text-xs text-gray-400'>Empty - Add your own questions</p>"; arr.forEach((q,i)=>{let disp = getTranslated(q, 'en'); html+=`<div class="flex justify-between items-center bg-amber-50 border p-2 rounded-xl"><div><b>${i+1}. ${disp}</b><div class="text-[10px] text-emerald-600">🌍 Auto Translated to 11 Languages</div></div><button onclick="deleteQ(${i})" class="bg-red-500 text-white w-8 h-8 rounded-full">✕</button></div>`}); document.getElementById('savedList').innerHTML=html;}
+function deleteQ(i){let c=document.getElementById('ac').value,s=document.getElementById('as').value,l=document.getElementById('al').value; if(confirm("Delete? It will delete from all 11 languages")){DB[c][s][l].splice(i,1); save(); renderList();}}
+async function addQ(){
+  let c=document.getElementById('ac').value,s=document.getElementById('as').value,l=document.getElementById('al').value,q=document.getElementById('aq').value.trim(),o1=document.getElementById('ao1').value.trim(),o2=document.getElementById('ao2').value.trim(),o3=document.getElementById('ao3').value.trim(),o4=document.getElementById('ao4').value.trim(),a=parseInt(document.getElementById('aan').value);
+  if(!q||!o1) return;
+  let btn=document.getElementById('addBtn'); btn.innerText="Translating to 11 Languages... Please Wait..."; btn.disabled=true;
+  document.getElementById('autoMsg').innerText="Translating... Please wait 5-10 seconds...";
+  if(!DB[c][s][l]) DB[c][s][l]=[];
+  let translations={}; let optTranslations={};
+  for(let lang of LANGS){ translations[lang]= q; optTranslations[lang]= [o1,o2,o3,o4]; }
+  for(let lang of LANGS){ if(lang=='bal') continue; try{ translations[lang]= await translateText(q, lang); let opts=[]; for(let op of [o1,o2,o3,o4]){ opts.push(await translateText(op, lang)); } optTranslations[lang]=opts; }catch(e){} }
+  let newQ={q:q, o:[o1,o2,o3,o4], a, langs:[...LANGS], auto11:true, translations, optTranslations, createdLang:currentLang};
+  DB[c][s][l].push(newQ); save(); renderList();
+  document.getElementById('aq').value=''; document.getElementById('ao1').value=''; document.getElementById('ao2').value=''; document.getElementById('ao3').value=''; document.getElementById('ao4').value='';
+  document.getElementById('autoMsg').innerText="✅ Question saved and auto translated to 11 languages!";
+  btn.innerText="Save - Auto Translate to 11 Languages"; btn.disabled=false;
+  alert("✅ Done! Question auto changed to all 11 Languages!");
+}
+function openClass(c){curClass=c; document.getElementById('page1').classList.add('hidden'); document.getElementById('page2').classList.remove('hidden'); document.getElementById('classTitle').innerText=classNameTranslated(c); let h=''; for(let s in DB[c]){let total=0; try{total=Object.values(DB[c][s]).flat().length;}catch(e){total=0;} h+=`<div onclick="openLevels('${s}')" class="h-32 rounded-[20px] bg-gradient-to-br ${colors[s]} text-white p-4 shadow-lg flex flex-col justify-between"><div class="text-3xl">${icons[s]}</div><div><div class="font-bold">${subjectName(s)}</div><div class="text-xs">${total} ${t('questions')} • 11</div></div></div>`;} document.getElementById('subGrid').innerHTML=h;}
+function showPage1(){document.getElementById('leaderPage').classList.add('hidden'); document.getElementById('page2').classList.add('hidden');document.getElementById('levelPage').classList.add('hidden');document.getElementById('page3').classList.add('hidden');document.getElementById('page1').classList.remove('hidden'); renderHome();}
+function showPage2(){document.getElementById('page3').classList.add('hidden');document.getElementById('levelPage').classList.add('hidden');document.getElementById('page2').classList.remove('hidden');}
+function openLevels(s){curSub=s; document.getElementById('page2').classList.add('hidden'); document.getElementById('levelPage').classList.remove('hidden'); document.getElementById('levelTitle').innerText=classNameTranslated(curClass)+" - "+subjectName(s)+" ("+LANG_NAMES[currentLang]+")"; let levels=Object.keys(DB[curClass][s]).sort((a,b)=>parseInt(a)-parseInt(b)); let h=''; levels.forEach((lv, idx)=>{ let cnt=(DB[curClass][s][lv]||[]).length; let unlocked = isLevelUnlocked(curClass,s,levels,idx); let completed = isLevelCompleted(curClass,s,lv); if(!unlocked){ h+=`<div class="h-28 rounded-[20px] bg-gray-300 text-gray-600 p-4 flex flex-col justify-between locked border-2 border-dashed"><div class="font-bold text-xl">🔒 ${t('level')} ${lv}</div><div class="text-xs">${t('completeFirst')}${t('level')} ${levels[idx-1]}</div></div>`; } else { h+=`<div onclick="openLevel(${lv})" class="h-28 rounded-[20px] ${completed?'bg-gradient-to-br from-green-400 to-emerald-600':'bg-gradient-to-br from-amber-400 to-orange-500'} text-white shadow-lg p-4 flex flex-col justify-between cursor-pointer"><div class="font-bold flex justify-between"><span>${t('level')} ${lv}</span><span>${completed?'✅':''}</span></div><div class="text-xs">${cnt} ${t('questions')} • 11</div></div>`; } }); document.getElementById('levelGrid').innerHTML=h; }
+function backToLevels(){document.getElementById('page3').classList.add('hidden');document.getElementById('levelPage').classList.remove('hidden'); openLevels(curSub);}
+function openLevel(lv){curLevel=lv; list=DB[curClass][curSub][lv]||[]; if(!list.length){alert(t('noQ'));return;} idx=0; coins=0; document.getElementById('levelPage').classList.add('hidden'); document.getElementById('page3').classList.remove('hidden'); document.getElementById('subTitle').innerText=subjectName(curSub)+" - "+LANG_NAMES[currentLang]; document.getElementById('levelBadge').innerText=t('level')+" "+lv+" - "+currentLang; showQ();}
+function showQ(){let q=list[idx]; document.getElementById('prog').innerText=t('qWord')+' '+(idx+1)+' / '+list.length; document.getElementById('score').innerText='🪙 Is Level: '+coins; document.getElementById('totalLive').innerText='Total: '+TOTAL_SCORE; document.getElementById('qText').innerText=(idx+1)+'. '+getTranslated(q, currentLang); let html=''; q.o.forEach((op,i)=>html+=`<button onclick="ans(${i})" class="w-full text-left bg-amber-50 border-2 border-amber-100 p-4 rounded-2xl font-bold">${getTranslatedOpt(q,i,currentLang)}</button>`); document.getElementById('qOpts').innerHTML=html;}
+function ans(i){
+  if(i==list[idx].a){
+    coins++; idx++;
+    if(idx>=list.length){ completeLevel(); showLevelComplete(); }
+    else showQ();
+  } else {
+    let thisLevelScore = coins + PENDING_SCORE;
+    TOTAL_SCORE = TOTAL_SCORE + thisLevelScore;
+    PENDING_SCORE = 0; savePending();
+    saveTotal();
+    let name = localStorage.getItem('PLAYER_NAME')||"Student";
+    document.getElementById('loseName').value = name;
+    document.getElementById('loseScoreText').innerText = "Is Level Score: "+coins+" + Pichle Pending: "+(thisLevelScore-coins);
+    document.getElementById('loseTotalText').innerText = "Sare Levels Ka Total: "+TOTAL_SCORE;
+    document.getElementById('loseModal').classList.remove('hidden');
+    if(window.saveScoreToLeaderboard) window.saveScoreToLeaderboard(name, TOTAL_SCORE, classNameTranslated(curClass)+" - "+subjectName(curSub)+" - "+t('level')+" "+curLevel+" (Haar)");
+  }
+}
+function closeLose(){
+  let n = document.getElementById('loseName').value.trim();
+  if(n){ localStorage.setItem('PLAYER_NAME', n); if(window.saveScoreToLeaderboard) window.saveScoreToLeaderboard(n, TOTAL_SCORE, classNameTranslated(curClass)+" - "+subjectName(curSub)+" - "+t('level')+" "+curLevel); }
+  document.getElementById('loseModal').classList.add('hidden');
+  backToLevels();
+}
+function completeLevel(){ let key = getProgressKey(curClass,curSub,curLevel); COMPLETED[key]=true; saveProgress(); }
+function showLevelComplete(){
+  document.getElementById('finalScoreText').innerText = t('yourScore')+": "+coins + (PENDING_SCORE>0 ? " + Pichle Pending: "+PENDING_SCORE : "");
+  document.getElementById('totalScoreText').innerText = "Sare Levels Ka Total Hoga: "+(TOTAL_SCORE+PENDING_SCORE+coins);
+  document.getElementById('playerName').value = localStorage.getItem('PLAYER_NAME')||"";
+  document.getElementById('adModal').classList.remove('hidden');
+}
+function saveAndNext(){
+  let name = document.getElementById('playerName').value.trim()||"Student";
+  localStorage.setItem('PLAYER_NAME', name);
+  TOTAL_SCORE = TOTAL_SCORE + PENDING_SCORE + coins;
+  PENDING_SCORE = 0; savePending();
+  saveTotal();
+  if(window.saveScoreToLeaderboard) window.saveScoreToLeaderboard(name, TOTAL_SCORE, classNameTranslated(curClass)+" - "+subjectName(curSub)+" - "+t('level')+" "+curLevel);
+  document.getElementById('adModal').classList.add('hidden');
+  let levels=Object.keys(DB[curClass][curSub]).sort((a,b)=>parseInt(a)-parseInt(b));
+  let next = levels[levels.indexOf(String(curLevel))+1];
+  if(next){ openLevel(parseInt(next)); } else { backToLevels(); }
+}
+function continueWithoutSave(){
+  PENDING_SCORE = PENDING_SCORE + coins;
+  savePending();
+  document.getElementById('adModal').classList.add('hidden');
+  let levels=Object.keys(DB[curClass][curSub]).sort((a,b)=>parseInt(a)-parseInt(b));
+  let next = levels[levels.indexOf(String(curLevel))+1];
+  if(next){ coins=0; openLevel(parseInt(next)); } else { backToLevels(); }
+}
+document.getElementById('langSelect').value=currentLang; renderHome(); refreshLevelDropdown(); updateTotalDisplay(); loadFromGitHub();
+</script>
+</body>
+</html>
