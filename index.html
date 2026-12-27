@@ -135,6 +135,7 @@ async function openLeaderboard(){
 document.getElementById('langSelect').value=currentLang;
 document.documentElement.dir=(['ur','ar','fa','ps','bal'].indexOf(currentLang)>=0)?'rtl':'ltr';
 renderHome();loadQuestions();
+window.alert=function(m){var d=document.createElement('div');d.innerHTML=m+'<br><br>🌱 علم ایک خزانہ ہے، بانٹنے سے بڑھتا ہے';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:20px 28px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);z-index:9999;font-size:18px;font-weight:bold;text-align:center;max-width:85%;line-height:1.8';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}; 
 </script>
 </body>
 </html>
