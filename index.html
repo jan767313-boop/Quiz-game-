@@ -148,6 +148,8 @@ document.addEventListener('click',function(e){if(e.target.closest('button')){bee
  var d=document.createElement('div');d.textContent='⚡ جتنی جلدی صحیح جواب دو گے، اتنے زیادہ نمبر ملیں گے!';d.style.cssText='background:#fff3cd;color:#333;padding:10px;margin:10px;border-radius:10px;font-weight:bold;text-align:center';document.body.insertBefore(d,document.body.firstChild);
  d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';
  d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';setInterval(function(){d.style.display=document.body.innerText.indexOf('glwnwsang')>-1?'block':'none'},300);
+ function tone(f,w,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+w);o.stop(AC.currentTime+w+d)}catch(e){}}
+document.addEventListener('click',function(e){if(document.body.innerText.indexOf('Galat')<0)return;var el=e.target;setTimeout(function(){var c=getComputedStyle(el).backgroundColor.match(/\d+/g);if(!c)return;var r=+c[0],g=+c[1],b=+c[2];if(g>r+30&&g>b+30){tone(523,0,.15);tone(659,.15,.15);tone(784,.3,.3)}else if(r>g+40&&r>b+40){tone(220,0,.25);tone(160,.25,.35)}},200)});
 </script>
 </body>
 </html>
