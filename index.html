@@ -147,6 +147,7 @@ window.alert=function(m){var d=document.createElement('div');d.innerHTML=m+'<br>
 document.addEventListener('click',function(e){if(e.target.closest('button')){beep(660,0,.12);beep(880,.08,.15);}});
  var d=document.createElement('div');d.textContent='⚡ جتنی جلدی صحیح جواب دو گے، اتنے زیادہ نمبر ملیں گے!';d.style.cssText='background:#fff3cd;color:#333;padding:10px;margin:10px;border-radius:10px;font-weight:bold;text-align:center';document.body.insertBefore(d,document.body.firstChild);
  d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';
+ d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';setInterval(function(){d.style.display=document.body.innerText.indexOf('glwnwsang')>-1?'block':'none'},300);
 </script>
 </body>
 </html>
