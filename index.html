@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>*{font-family:'Poppins','Noto Nastaliq Urdu',sans-serif!important} input,select{font-size:16px!important}.locked{opacity:.5;pointer-events:none;filter:grayscale(1)}</style>
- <style>*{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none} input,select{user-select:auto;-webkit-user-select:auto}</style>
+<style>*{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none} input,select{user-select:auto;-webkit-user-select:auto}</style>
 </head>
 <body class="bg-[#FFF8E7] min-h-screen">
 <div id="page1">
@@ -22,7 +22,7 @@
 </select>
 <span id="langBadge" class="text-xs font-bold bg-black text-white px-2 py-1 rounded-full">11 Languages</span>
 </div>
-<div class="text-center"><h1 class="text-3xl font-bold text-emerald-700 leading-[50px]" id="mainTitle">Select Class</h1><p id="totalScoreTop" class="text-sm font-bold text-amber-600">Total Score: 0</p></div>
+<div class="text-center"><h1 class="text-3xl font-bold text-emerald-700 leading-[50px]" id="mainTitle">Select Class</h1><p id="totalScoreTop" class="text-sm font-bold text-amber-600">Is Bar Score: 0</p></div>
 </div>
 <div class="text-center" style="font-size:18px;font-weight:bold;color:#0a7d33;padding:6px;">✉️ glwnwsang@gmail.com</div>
 <div class="p-5">
@@ -34,15 +34,14 @@
 <div id="leaderPage" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage1()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="leaderTitle" class="text-xl font-bold">🏆 Leaderboard</h1></div><div class="p-4 max-w-md mx-auto"><p class="text-center text-xs text-gray-400 mb-2">🌍 Global - Top 1000 Players</p><div id="leaderList" class="grid gap-2"></div></div></div>
 <div id="page2" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage1()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="classTitle" class="text-2xl font-bold"></h1></div><div id="subGrid" class="p-5 grid grid-cols-2 gap-4"></div></div>
 <div id="levelPage" class="hidden"><div class="bg-white p-4 shadow flex gap-4 items-center"><button onclick="showPage2()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="levelTitle" class="text-xl font-bold"></h1></div><div id="levelGrid" class="p-5 grid grid-cols-3 gap-4"></div></div>
-<div id="page3" class="hidden"><div class="bg-white p-4 shadow flex justify-between items-center"><div class="flex gap-2 items-center"><button onclick="backToLevels()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="subTitle" class="text-lg font-bold"></h1></div><span id="levelBadge" class="bg-amber-400 px-3 py-1 rounded-full text-sm font-bold"></span></div><div class="m-4 bg-white p-6 rounded-[24px] shadow"><div class="flex justify-between text-sm mb-2"><span id="prog" class="bg-emerald-100 px-3 py-1 rounded-full"></span><span id="score" class="bg-amber-100 px-3 py-1 rounded-full"></span></div><div class="flex justify-between text-xs mb-4"><span id="totalLive" class="bg-blue-100 px-3 py-1 rounded-full font-bold">Total: 0</span><span class="bg-red-100 px-3 py-1 rounded-full font-bold">❤️ 1 Galat = Haar</span></div><h2 id="qText" class="text-2xl font-bold mb-6 leading-[40px]"></h2><div id="qOpts" class="grid gap-3"></div></div></div>
+<div id="page3" class="hidden"><div class="bg-white p-4 shadow flex justify-between items-center"><div class="flex gap-2 items-center"><button onclick="backToLevels()" class="w-10 h-10 bg-gray-100 rounded-full">⬅️</button><h1 id="subTitle" class="text-lg font-bold"></h1></div><span id="levelBadge" class="bg-amber-400 px-3 py-1 rounded-full text-sm font-bold"></span></div><div class="m-4 bg-white p-6 rounded-[24px] shadow"><div class="flex justify-between text-sm mb-2"><span id="prog" class="bg-emerald-100 px-3 py-1 rounded-full"></span><span id="score" class="bg-amber-100 px-3 py-1 rounded-full"></span></div><div class="flex justify-between text-xs mb-4"><span id="totalLive" class="bg-blue-100 px-3 py-1 rounded-full font-bold">Is Bar: 0</span><span class="bg-red-100 px-3 py-1 rounded-full font-bold">❤️ 1 Galat = Haar</span></div><h2 id="qText" class="text-2xl font-bold mb-6 leading-[40px]"></h2><div id="qOpts" class="grid gap-3"></div></div></div>
 <div id="adModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-5 z-[60]"><div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center"><div class="text-6xl mb-3">🎉</div><h2 id="levelDoneTitle" class="text-2xl font-bold">Level Completed!</h2><div id="finalScoreText" class="text-lg font-bold my-3"></div><div id="totalScoreText" class="text-sm font-bold text-blue-600 mb-3"></div>
 <input id="playerName" type="text" placeholder="Enter your name" class="w-full border-2 border-amber-400 p-3 rounded-xl mb-3 text-center"><p class="text-sm font-bold mb-3">Save karna hai ya nahi?</p><div class="grid gap-2"><button onclick="saveAndNext()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">✅ Save</button><button onclick="continueWithoutSave()" class="w-full bg-gray-200 text-black py-3 rounded-xl font-bold">⏭️ Continue</button></div></div></div>
-<div id="loseModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-5 z-[70]"><div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center"><div class="text-6xl mb-3">😢</div><h2 class="text-2xl font-bold text-red-600">Haar Gaye!</h2><p class="text-sm mt-2">1 Galat Jawab = Haar</p><div id="loseScoreText" class="text-lg font-bold my-3"></div><div id="loseTotalText" class="text-sm font-bold text-blue-600 mb-3"></div><p class="text-xs font-bold text-emerald-600 bg-emerald-50 p-2 rounded-xl">✅ Tumhara Score Save Ho Gaya Hai!</p><input id="loseName" type="text" placeholder="Apna Naam Likhen" class="w-full border-2 border-amber-400 p-3 rounded-xl my-3 text-center"><button onclick="closeLose()" class="w-full bg-black text-white py-3 rounded-xl font-bold">OK - Wapas Jao ▶️</button></div></div>
+<div id="loseModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-5 z-[70]"><div class="bg-white w-full max-w-sm rounded-[24px] p-6 text-center"><div class="text-6xl mb-3">😢</div><h2 class="text-2xl font-bold text-red-600">Haar Gaye!</h2><p class="text-sm mt-2">1 Galat Jawab = Haar</p><div id="loseScoreText" class="text-lg font-bold my-3"></div><div id="loseTotalText" class="text-sm font-bold text-blue-600 mb-3"></div><input id="loseName" type="text" placeholder="Apna Naam Likhen" class="w-full border-2 border-amber-400 p-3 rounded-xl my-3 text-center"><button onclick="closeLose()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">✅ Save Kar Ke Level Par Jao</button></div></div>
 <script>
 const QUESTIONS_URL="https://raw.githubusercontent.com/jan767313-boop/Quiz-game-/main/questions.json";
 const LEADERBOARD_URL="https://quiz-game-beffb-default-rtdb.firebaseio.com/leaderboard.json";
 const LEADERBOARD_LIMIT=1000;
-const LANG_NAMES={en:"English",ur:"Urdu",ps:"Pashto",ar:"Arabic",hi:"Hindi",tr:"Turkish",fa:"Persian",zh:"Chinese",de:"German",fr:"French",bal:"Balochi"};
 const T={
 en:{title:"Select Class",leader:"🏆 Leaderboard - Top Score",badge:"11 Languages",c1:"Class One",c2:"Class Two",c3:"Class Three",c4:"Class Four",c5:"Class Five",s_Islamiat:"Islamiat",s_Urdu:"Urdu",s_English:"English",s_Math:"Math",s_GK:"General Knowledge",s_GS:"General Science",qWord:"Question",levelDone:"Level Completed!",yourScore:"Your Score",enterName:"Enter your name",level:"Level",questions:"Questions",completeFirst:"First complete ",noQ:"No Questions yet"},
 ur:{title:"کلاس منتخب کریں",leader:"🏆 لیڈر بورڈ - ٹاپ سکور",badge:"11 زبانیں",c1:"کلاس ون",c2:"کلاس ٹو",c3:"کلاس تھری",c4:"کلاس فور",c5:"کلاس فائیو",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انگلش",s_Math:"میتھ",s_GK:"جنرل نالج",s_GS:"جنرل سائنس",qWord:"سوال",levelDone:"لیول مکمل!",yourScore:"آپ کا سکور",enterName:"اپنا نام لکھیں",level:"لیول",questions:"سوال",completeFirst:"پہلے مکمل کریں ",noQ:"ابھی سوال نہیں"},
@@ -57,9 +56,8 @@ fr:{title:"Choisir la classe",c1:"Classe Un",c2:"Classe Deux",c3:"Classe Trois",
 bal:{title:"کلاس گچین کن",c1:"کلاس یک",c2:"کلاس دو",c3:"کلاس سے",c4:"کلاس چار",c5:"کلاس پنج",s_Islamiat:"اسلامیات",s_Urdu:"اردو",s_English:"انگلش",s_Math:"حساب",s_GK:"جنرل نالج",s_GS:"جنرل سائنس",qWord:"سوال",level:"لیول",questions:"سوال",noQ:"سوال نیست"}
 };
 let currentLang=localStorage.getItem('GAME_LANG')||'en';
-let TOTAL_SCORE=parseInt(localStorage.getItem('TOTAL_SCORE_ALL')||'0')||0;
 let PENDING_SCORE=parseInt(localStorage.getItem('PENDING_SCORE')||'0')||0;
-let curClass='1',curSub='',curLevel=1,list=[],idx=0,coins=0;
+let curClass='1',curSub='',curLevel=1,list=[],idx=0,coins=0,speedBonus=0,qStart=0;
 function t(k){return (T[currentLang]&&T[currentLang][k])||T.en[k]||k;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function subjectName(s){var m={Islamiat:'s_Islamiat',Urdu:'s_Urdu',English:'s_English',Math:'s_Math','General Knowledge':'s_GK','General Science':'s_GS'};return t(m[s]||s);}
@@ -68,8 +66,7 @@ let DB=emptyDB();
 let COMPLETED={};try{COMPLETED=JSON.parse(localStorage.getItem('COMPLETED_LEVELS')||'{}')||{};}catch(e){}
 function saveProgress(){localStorage.setItem('COMPLETED_LEVELS',JSON.stringify(COMPLETED));}
 function savePending(){localStorage.setItem('PENDING_SCORE',String(PENDING_SCORE));}
-function updateTotalDisplay(){document.getElementById('totalScoreTop').innerText="Total Score: "+TOTAL_SCORE;var el=document.getElementById('totalLive');if(el)el.innerText="Total: "+TOTAL_SCORE;}
-function saveTotal(){localStorage.setItem('TOTAL_SCORE_ALL',String(TOTAL_SCORE));updateTotalDisplay();}
+function updateTotalDisplay(){var tot=PENDING_SCORE+coins+speedBonus;document.getElementById('totalScoreTop').innerText="Is Bar Score: "+tot;var el=document.getElementById('totalLive');if(el)el.innerText="Is Bar: "+tot;}
 async function loadQuestions(){
  try{
   var res=await fetch(QUESTIONS_URL+"?t="+Date.now(),{cache:'no-store'});
@@ -105,28 +102,29 @@ function showPage2(){document.getElementById('page3').classList.add('hidden');do
 function isCompleted(c,s,l){return !!COMPLETED[c+'_'+s+'_'+l];}
 function openLevels(s){curSub=s;document.getElementById('page2').classList.add('hidden');document.getElementById('levelPage').classList.remove('hidden');document.getElementById('levelTitle').innerText=t('c'+curClass)+" - "+subjectName(s);var levels=Object.keys(DB[curClass][s]).sort(function(a,b){return parseInt(a)-parseInt(b);});var h='';levels.forEach(function(lv,i){var cnt=(DB[curClass][s][lv]||[]).length;var unlocked=(i===0)||isCompleted(curClass,s,levels[i-1]);var done=isCompleted(curClass,s,lv);if(!unlocked){h+='<div class="h-28 rounded-[20px] bg-gray-300 text-gray-600 p-4 flex flex-col justify-between locked border-2 border-dashed"><div class="font-bold text-xl">🔒 '+esc(t('level'))+' '+lv+'</div><div class="text-xs">'+esc(t('completeFirst'))+esc(t('level'))+' '+levels[i-1]+'</div></div>';}else{h+='<div onclick="openLevel('+lv+')" class="h-28 rounded-[20px] '+(done?'bg-gradient-to-br from-green-400 to-emerald-600':'bg-gradient-to-br from-amber-400 to-orange-500')+' text-white shadow-lg p-4 flex flex-col justify-between cursor-pointer"><div class="font-bold flex justify-between"><span>'+esc(t('level'))+' '+lv+'</span><span>'+(done?'✅':'')+'</span></div><div class="text-xs">'+cnt+' '+esc(t('questions'))+'</div></div>';}});document.getElementById('levelGrid').innerHTML=h;}
 function backToLevels(){document.getElementById('page3').classList.add('hidden');document.getElementById('levelPage').classList.remove('hidden');openLevels(curSub);}
-function openLevel(lv){curLevel=lv;list=DB[curClass][curSub][lv]||[];if(!list.length){alert(t('noQ'));return;}idx=0;coins=0;document.getElementById('levelPage').classList.add('hidden');document.getElementById('page3').classList.remove('hidden');document.getElementById('subTitle').innerText=subjectName(curSub);document.getElementById('levelBadge').innerText=t('level')+" "+lv;showQ();}
-function showQ(){var q=list[idx];document.getElementById('prog').innerText=t('qWord')+' '+(idx+1)+' / '+list.length;document.getElementById('score').innerText='🪙 '+coins;updateTotalDisplay();document.getElementById('qText').innerText=(idx+1)+'. '+getTranslated(q,currentLang);var h='';q.o.forEach(function(op,i){h+='<button onclick="ans('+i+')" class="w-full text-left bg-amber-50 border-2 border-amber-100 p-4 rounded-2xl font-bold">'+esc(getTranslatedOpt(q,i,currentLang))+'</button>';});document.getElementById('qOpts').innerHTML=h;}
+function openLevel(lv){curLevel=lv;list=DB[curClass][curSub][lv]||[];if(!list.length){alert(t('noQ'));return;}idx=0;coins=0;speedBonus=0;document.getElementById('levelPage').classList.add('hidden');document.getElementById('page3').classList.remove('hidden');document.getElementById('subTitle').innerText=subjectName(curSub);document.getElementById('levelBadge').innerText=t('level')+" "+lv;showQ();}
+function showQ(){qStart=Date.now();var q=list[idx];document.getElementById('prog').innerText=t('qWord')+' '+(idx+1)+' / '+list.length;document.getElementById('score').innerText='🪙 '+coins+'  ⚡ +'+speedBonus;updateTotalDisplay();document.getElementById('qText').innerText=(idx+1)+'. '+getTranslated(q,currentLang);var h='';q.o.forEach(function(op,i){h+='<button onclick="ans('+i+')" class="w-full text-left bg-amber-50 border-2 border-amber-100 p-4 rounded-2xl font-bold">'+esc(getTranslatedOpt(q,i,currentLang))+'</button>';});document.getElementById('qOpts').innerHTML=h;}
 function ans(i){
- if(i===list[idx].a){coins++;idx++;if(idx>=list.length){COMPLETED[curClass+'_'+curSub+'_'+curLevel]=true;saveProgress();showLevelComplete();}else showQ();}
+ if(i===list[idx].a){coins++;var sec=(Date.now()-qStart)/1000;if(sec<=5)speedBonus+=2;else if(sec<=10)speedBonus+=1;idx++;if(idx>=list.length){COMPLETED[curClass+'_'+curSub+'_'+curLevel]=true;saveProgress();showLevelComplete();}else showQ();}
  else{
-  var pending=PENDING_SCORE;TOTAL_SCORE+=pending+coins;PENDING_SCORE=0;savePending();saveTotal();
+  var pending=PENDING_SCORE;var attempt=pending+coins+speedBonus;localStorage.setItem('LAST_ATTEMPT',String(attempt));
   document.getElementById('loseName').value=localStorage.getItem('PLAYER_NAME')||'';
-  document.getElementById('loseScoreText').innerText="Is Level: "+coins+" + Pending: "+pending;
-  document.getElementById('loseTotalText').innerText="Total: "+TOTAL_SCORE;
+  document.getElementById('loseScoreText').innerText="Sawal: "+coins+"  ⚡ Jaldi: +"+speedBonus+(pending>0?"  Pending: "+pending:"");
+  document.getElementById('loseTotalText').innerText="Is Bar Total: "+attempt;
+  PENDING_SCORE=0;coins=0;speedBonus=0;savePending();updateTotalDisplay();
   document.getElementById('loseModal').classList.remove('hidden');
  }
 }
 function nextLevel(){var levels=Object.keys(DB[curClass][curSub]).sort(function(a,b){return parseInt(a)-parseInt(b);});var n=levels[levels.indexOf(String(curLevel))+1];if(n&&(DB[curClass][curSub][n]||[]).length)openLevel(parseInt(n));else backToLevels();}
-function showLevelComplete(){document.getElementById('finalScoreText').innerText=t('yourScore')+": "+coins+(PENDING_SCORE>0?" + Pending: "+PENDING_SCORE:"");document.getElementById('totalScoreText').innerText="Total hoga: "+(TOTAL_SCORE+PENDING_SCORE+coins);document.getElementById('playerName').value=localStorage.getItem('PLAYER_NAME')||'';document.getElementById('adModal').classList.remove('hidden');}
+function showLevelComplete(){document.getElementById('finalScoreText').innerText="Sawal: "+coins+"  ⚡ Jaldi: +"+speedBonus+(PENDING_SCORE>0?"  Pending: "+PENDING_SCORE:"");document.getElementById('totalScoreText').innerText="Is Bar Total: "+(PENDING_SCORE+coins+speedBonus);document.getElementById('playerName').value=localStorage.getItem('PLAYER_NAME')||'';document.getElementById('adModal').classList.remove('hidden');}
 async function saveScore(name,score){
  var entry={name:name||"Student",score:Number(score),class:t('c'+curClass)+" - "+subjectName(curSub),time:Date.now()};
  try{var l=JSON.parse(localStorage.getItem('LOCAL_LEADERBOARD')||'[]');l.push(entry);l.sort(function(a,b){return b.score-a.score;});localStorage.setItem('LOCAL_LEADERBOARD',JSON.stringify(l.slice(0,LEADERBOARD_LIMIT)));}catch(e){}
  try{await fetch(LEADERBOARD_URL,{method:"POST",body:JSON.stringify(entry)});}catch(e){}
 }
-function saveAndNext(){var name=document.getElementById('playerName').value.trim()||"Student";localStorage.setItem('PLAYER_NAME',name);TOTAL_SCORE+=PENDING_SCORE+coins;PENDING_SCORE=0;savePending();saveTotal();saveScore(name,TOTAL_SCORE);document.getElementById('adModal').classList.add('hidden');nextLevel();}
-function continueWithoutSave(){PENDING_SCORE+=coins;savePending();document.getElementById('adModal').classList.add('hidden');nextLevel();}
-function closeLose(){var n=document.getElementById('loseName').value.trim();if(n){localStorage.setItem('PLAYER_NAME',n);saveScore(n,TOTAL_SCORE);}document.getElementById('loseModal').classList.add('hidden');backToLevels();}
+function saveAndNext(){var name=document.getElementById('playerName').value.trim()||"Student";localStorage.setItem('PLAYER_NAME',name);var attempt=PENDING_SCORE+coins+speedBonus;saveScore(name,attempt);PENDING_SCORE=0;coins=0;speedBonus=0;savePending();updateTotalDisplay();document.getElementById('adModal').classList.add('hidden');nextLevel();}
+function continueWithoutSave(){PENDING_SCORE+=coins+speedBonus;coins=0;speedBonus=0;savePending();updateTotalDisplay();document.getElementById('adModal').classList.add('hidden');nextLevel();}
+function closeLose(){var n=document.getElementById('loseName').value.trim()||"Student";localStorage.setItem('PLAYER_NAME',n);saveScore(n,parseInt(localStorage.getItem('LAST_ATTEMPT')||'0'));document.getElementById('loseModal').classList.add('hidden');backToLevels();}
 async function openLeaderboard(){
  ['page1','page2','levelPage','page3'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
  document.getElementById('leaderPage').classList.remove('hidden');
@@ -140,16 +138,13 @@ async function openLeaderboard(){
 document.getElementById('langSelect').value=currentLang;
 document.documentElement.dir=(['ur','ar','fa','ps','bal'].indexOf(currentLang)>=0)?'rtl':'ltr';
 renderHome();loadQuestions();
-window.alert=function(m){var d=document.createElement('div');d.innerHTML=m+'<br><br>🌱 علم ایک خزانہ ہے، بانٹنے سے بڑھتا ہے';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:20px 28px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);z-index:9999;font-size:18px;font-weight:bold;text-align:center;max-width:85%;line-height:1.8';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}; 
- var sb=document.createElement('button');sb.textContent='📤 دوستوں کو بھیجو';sb.style.cssText='position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:30px;font-size:16px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9998;cursor:pointer';sb.onclick=function(){var t='بچوں کے لیے مزے دار تعلیمی گیم کھیلو 👇';var u=location.href.split('?')[0];if(navigator.share){navigator.share({title:document.title,text:t,url:u})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u))}};document.body.appendChild(sb);
- sb.onclick=function(){var t='📚 موبائل پر فضول گیم کی بجائے بچے کو تعلیم دو! کلاس 1 سے 5 تک اسلامیات، اردو، انگلش، میتھ اور سائنس کے سوال، کھیل کھیل میں یاد۔ بالکل مفت، ابھی کھیلو 👇';var u=location.href.split('?')[0];if(navigator.share){navigator.share({title:document.title,text:t,url:u})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u))}};
- var AC;function beep(f,t,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d);}catch(e){}}
+window.alert=function(m){var d=document.createElement('div');d.innerHTML=m+'<br><br>🌱 علم ایک خزانہ ہے، بانٹنے سے بڑھتا ہے';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:20px 28px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);z-index:9999;font-size:18px;font-weight:bold;text-align:center;max-width:85%;line-height:1.8';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)};
+var sb=document.createElement('button');sb.textContent='📤 دوستوں کو بھیجو';sb.style.cssText='position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:30px;font-size:16px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9998;cursor:pointer';document.body.appendChild(sb);
+sb.onclick=function(){var tx='📚 موبائل پر فضول گیم کی بجائے بچے کو تعلیم دو! کلاس 1 سے 5 تک اسلامیات، اردو، انگلش، میتھ اور سائنس کے سوال، کھیل کھیل میں یاد۔ بالکل مفت، ابھی کھیلو 👇';var u=location.href.split('?')[0];if(navigator.share){navigator.share({title:document.title,text:tx,url:u})}else{window.open('https://wa.me/?text='+encodeURIComponent(tx+' '+u))}};
+var AC;function beep(f,tm,dur){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime+tm);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+tm+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+tm);o.stop(AC.currentTime+tm+dur);}catch(e){}}
 document.addEventListener('click',function(e){if(e.target.closest('button')){beep(660,0,.12);beep(880,.08,.15);}});
- var d=document.createElement('div');d.textContent='⚡ جتنی جلدی صحیح جواب دو گے، اتنے زیادہ نمبر ملیں گے!';d.style.cssText='background:#fff3cd;color:#333;padding:10px;margin:10px;border-radius:10px;font-weight:bold;text-align:center';document.body.insertBefore(d,document.body.firstChild);
- d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';
- d.style.fontSize='12px';d.style.whiteSpace='nowrap';d.style.padding='6px 4px';setInterval(function(){d.style.display=document.body.innerText.indexOf('glwnwsang')>-1?'block':'none'},300);
- function tone(f,w,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+w);o.stop(AC.currentTime+w+d)}catch(e){}}
-document.addEventListener('click',function(e){if(document.body.innerText.indexOf('Galat')<0)return;var el=e.target;setTimeout(function(){var c=getComputedStyle(el).backgroundColor.match(/\d+/g);if(!c)return;var r=+c[0],g=+c[1],b=+c[2];if(g>r+30&&g>b+30){tone(523,0,.15);tone(659,.15,.15);tone(784,.3,.3)}else if(r>g+40&&r>b+40){tone(220,0,.25);tone(160,.25,.35)}},200)});
+var d=document.createElement('div');d.textContent='⚡ جتنی جلدی صحیح جواب دو گے، اتنے زیادہ نمبر ملیں گے!';d.style.cssText='background:#fff3cd;color:#333;padding:6px 4px;margin:10px;border-radius:10px;font-weight:bold;text-align:center;font-size:12px;white-space:nowrap';document.body.insertBefore(d,document.body.firstChild);
+setInterval(function(){d.style.display=document.body.innerText.indexOf('glwnwsang')>-1?'block':'none'},300);
 </script>
 </body>
 </html>
